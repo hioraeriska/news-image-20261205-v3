@@ -1,8 +1,8 @@
 # The World — Saturday 5 December 2026
 
-[![make.fun](https://img.shields.io/badge/make.fun-news--image--20261205-blue)](https://make.fun/c/news-image-20261205)
-[![GitHub](https://img.shields.io/badge/github-news--image--20261205--v3-black)](https://github.com/hioraeriska/news-image-20261205-v3)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/c/news-image-20261205)
+[![Rank](https://make.fun/badge/news-image-20261205/hioraeriska/news-image-20261205-v3/rank.svg)](https://make.fun/c/news-image-20261205)
+[![Reward](https://make.fun/badge/news-image-20261205/hioraeriska/news-image-20261205-v3/reward.svg)](https://make.fun/c/news-image-20261205)
 
 One image summing up the world's news of **Saturday 5 December 2026**:
 30 sourced stories across 6 continents — 12 main stories with
