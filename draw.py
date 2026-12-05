@@ -201,7 +201,8 @@ def scene(d, kind, x, y, w, h):
     cx, cy = x + w // 2, y + h // 2
     if kind == "vote":
         d.rectangle([x, y + h - 26, x + w, y + h], fill=(120, 150, 90))
-        d.rectangle([x + w // 2 - 34, y + 22, x + w // 2 + 34, y + h - 26],
+        # ballot box: body bottom clamped so the box stays inside short boxes
+        d.rectangle([x + w // 2 - 34, y + 22, x + w // 2 + 34, y + max(h - 26, 28)],
                     fill=(240, 236, 220), outline=NAVY, width=2)
         d.rectangle([x + w // 2 - 40, y + 16, x + w // 2 + 40, y + 26], fill=NAVY)
         d.rectangle([x + w // 2 - 8, y + 18, x + w // 2 + 8, y + 24], fill=(255, 255, 255))
@@ -217,29 +218,35 @@ def scene(d, kind, x, y, w, h):
                    (cx + 2, y + h - 16), (cx + 30, y + h // 2 - 2), (cx + 18, y + h // 2 - 2)],
                   fill=GOLD)
         d.line([x + 6, y + 18, x + w - 6, y + 18], fill=(120, 130, 160), width=2)
-        d.line([x + 6, y + 18, cx - 30, y + 44], fill=(120, 130, 160), width=2)
-        d.line([x + w - 6, y + 18, cx + 30, y + 44], fill=(120, 130, 160), width=2)
+        d.line([x + 6, y + 18, cx - 30, y + min(44, h - 2)], fill=(120, 130, 160), width=2)
+        d.line([x + w - 6, y + 18, cx + 30, y + min(44, h - 2)], fill=(120, 130, 160), width=2)
     elif kind == "court":
         d.rectangle([x, y, x + w, y + h], fill=(232, 200, 140))
-        d.ellipse([x + w - 44, y + 8, x + w - 12, y + 40], fill=(245, 170, 60))
-        d.rectangle([x + 14, y + h - 46, x + w - 14, y + h - 14], fill=(250, 246, 232))
-        d.polygon([(x + 8, y + h - 46), (x + w - 8, y + h - 46), (cx, y + h - 66)],
-                  fill=(180, 60, 50))
+        d.ellipse([x + w - 44, y + 8, x + w - 12, y + min(40, h - 4)], fill=(245, 170, 60))
+        d.rectangle([x + 14, y + max(2, h - 46), x + w - 14, y + h - 14],
+                    fill=(250, 246, 232))
+        if h >= 68:
+            d.polygon([(x + 8, y + h - 46), (x + w - 8, y + h - 46), (cx, y + h - 66)],
+                      fill=(180, 60, 50))
         for i in range(4):
             px = x + 24 + i * (w - 48) // 3
-            d.rectangle([px - 4, y + h - 44, px + 4, y + h - 16], fill=(120, 100, 70))
-        d.rectangle([x + w - 30, y + 40, x + w - 26, y + h - 8], fill=(90, 60, 40))
-        d.rectangle([x + w - 44, y + 40, x + w - 12, y + 54], fill=(179, 39, 30))
-        d.rectangle([x + w - 44, y + 54, x + w - 12, y + 68], fill=(255, 255, 255))
+            d.rectangle([px - 4, y + max(2, h - 44), px + 4, y + h - 16],
+                        fill=(120, 100, 70))
+        ft = min(40, h - 30)
+        d.rectangle([x + w - 30, y + ft, x + w - 26, y + h - 8], fill=(90, 60, 40))
+        d.rectangle([x + w - 44, y + ft, x + w - 12, y + min(ft + 14, h - 4)],
+                    fill=(179, 39, 30))
+        d.rectangle([x + w - 44, y + min(ft + 14, h - 4), x + w - 12,
+                     y + min(ft + 28, h - 4)], fill=(255, 255, 255))
     elif kind == "summit":
         d.rectangle([x, y, x + w, y + h], fill=(240, 214, 160))
-        d.ellipse([x + w - 40, y + 10, x + w - 10, y + 40], fill=(245, 180, 70))
+        d.ellipse([x + w - 40, y + 10, x + w - 10, y + min(40, h - 4)], fill=(245, 180, 70))
         d.rectangle([x + 16, y + h - 28, x + w - 16, y + h - 8], fill=(196, 120, 60))
-        d.polygon([(x + 16, y + h - 28), (x + w - 16, y + h - 28), (cx, y + h - 40)],
+        d.polygon([(x + 16, y + h - 28), (x + w - 16, y + h - 28), (cx, y + max(4, h - 40))],
                   fill=(150, 80, 40))
-        d.rectangle([x + 22, y + 8, x + 26, y + h - 28], fill=(80, 60, 40))
+        d.rectangle([x + 22, y + 8, x + 26, y + max(10, h - 28)], fill=(80, 60, 40))
         d.polygon([(x + 26, y + 8), (x + 52, y + 14), (x + 26, y + 20)], fill=(255, 140, 40))
-        d.rectangle([x + w - 30, y + 8, x + w - 26, y + h - 28], fill=(80, 60, 40))
+        d.rectangle([x + w - 30, y + 8, x + w - 26, y + max(10, h - 28)], fill=(80, 60, 40))
         d.polygon([(x + w - 26, y + 8), (x + w - 52, y + 14), (x + w - 26, y + 20)],
                   fill=(38, 84, 160))
     elif kind == "plane":
@@ -247,15 +254,20 @@ def scene(d, kind, x, y, w, h):
         d.ellipse([x + 12, y + 12, x + 34, y + 34], fill=(255, 255, 255))
         d.polygon([(x + 18, cy - 4), (x + w - 30, cy - 12), (x + w - 14, cy),
                    (x + w - 30, cy + 12), (x + 18, cy + 4)], fill=(250, 250, 250))
-        d.polygon([(cx - 6, cy - 4), (cx + 10, cy - 30), (cx + 20, cy - 30),
+        # wing span clamped to the box height so the wings never leave the box
+        wt = min(30, h // 2 - 6)
+        d.polygon([(cx - 6, cy - 4), (cx + 10, cy - wt), (cx + 20, cy - wt),
                    (cx + 12, cy - 2)], fill=(220, 220, 220))
-        d.polygon([(cx - 6, cy + 4), (cx + 10, cy + 26), (cx + 20, cy + 26),
+        d.polygon([(cx - 6, cy + 4), (cx + 10, cy + wt), (cx + 20, cy + wt),
                    (cx + 12, cy + 2)], fill=(220, 220, 220))
         for i in range(4):
             d.rectangle([x + 34 + i * 12, cy - 2, x + 40 + i * 12, cy + 2], fill=NAVY)
-        d.ellipse([x + w - 52, y + h - 46, x + w - 8, y + h - 6], fill=RED)
-        d.line([x + w - 44, y + h - 38, x + w - 16, y + h - 14], fill=(255, 255, 255), width=4)
-        d.line([x + w - 44, y + h - 14, x + w - 16, y + h - 38], fill=(255, 255, 255), width=4)
+        ct = max(2, h - 46)
+        d.ellipse([x + w - 52, y + ct, x + w - 8, y + h - 6], fill=RED)
+        d.line([x + w - 44, y + max(ct + 6, h - 38), x + w - 16, y + h - 14],
+               fill=(255, 255, 255), width=4)
+        d.line([x + w - 44, y + h - 14, x + w - 16, y + max(ct + 6, h - 38)],
+               fill=(255, 255, 255), width=4)
     elif kind == "forum":
         d.rectangle([x, y, x + w, y + h], fill=(30, 48, 84))
         d.ellipse([x + w - 42, y + 6, x + w - 12, y + 30], fill=(240, 220, 160))
@@ -274,7 +286,11 @@ def scene(d, kind, x, y, w, h):
         d.ellipse([cx - r, y + 8, cx + r, y + 8 + 2 * r], fill=(240, 170, 40))
         d.text((cx - 8, y + 8 + r - 13), "B", font=font(F_SANS_B, 22), fill=(24, 24, 30))
         base = y + h - 6
-        pts = [(x + 10, base - 34), (x + w // 3, base - 20), (x + 2 * w // 3, base - 26),
+        # chart rise clamped so the first point never leaves the top of the box
+        o1 = min(34, h - 12)
+        o2 = min(20, h - 12)
+        o3 = min(26, h - 12)
+        pts = [(x + 10, base - o1), (x + w // 3, base - o2), (x + 2 * w // 3, base - o3),
                (x + w - 12, base - 8)]
         d.line(pts, fill=RED, width=4, joint="curve")
         d.polygon([(x + w - 12, base - 8), (x + w - 24, base - 10), (x + w - 14, base + 2)],
@@ -294,23 +310,31 @@ def scene(d, kind, x, y, w, h):
             d.ellipse([px, y + h - 11, px + 12, y + h - 3], fill=c)
     elif kind == "rome":
         d.rectangle([x, y, x + w, y + h], fill=(244, 214, 150))
-        d.ellipse([x + 12, y + 10, x + 40, y + 38], fill=(245, 180, 70))
-        d.rectangle([x + 16, y + h - 44, x + w - 16, y + h - 14], fill=(196, 140, 80))
+        d.ellipse([x + 12, y + 10, x + 40, y + min(38, h - 2)], fill=(245, 180, 70))
+        d.rectangle([x + 16, y + max(2, h - 44), x + w - 16, y + h - 14],
+                    fill=(196, 140, 80))
         for i in range(4):
             ax = x + 24 + i * (w - 48) // 4
-            d.ellipse([ax, y + h - 40, ax + 14, y + h - 26], fill=(120, 80, 40))
-        d.rectangle([x + 16, y + h - 52, x + w - 16, y + h - 44], fill=(150, 100, 55))
+            d.ellipse([ax, y + max(2, h - 40), ax + 14, y + h - 26], fill=(120, 80, 40))
+        # roof band only fits when the box is tall enough to hold it above
+        # the building; on short boxes the building top already sits at y+2
+        if h >= 54:
+            d.rectangle([x + 16, y + h - 52, x + w - 16, y + h - 44], fill=(150, 100, 55))
         d.rectangle([x + w - 34, y + 12, x + w - 30, y + h - 20], fill=(90, 60, 40))
         d.polygon([(x + w - 30, y + 12), (x + w - 56, y + 19), (x + w - 30, y + 26)],
                   fill=(31, 122, 63))
     elif kind == "heat":
         d.rectangle([x, y, x + w, y + h], fill=(250, 200, 120))
-        d.ellipse([x + 10, y + 6, x + 44, y + 40], fill=(240, 120, 30))
+        # sun centre + ray length clamped to the box height
+        scy = min(23, h // 2)
+        d.ellipse([x + 10, y + scy - 17, x + 44, y + scy + 17], fill=(240, 120, 30))
+        rr = min(25, scy, h - scy)
+        ri = min(20, rr - 2)
         for i in range(8):
             import math
             a = i * 3.14159 / 4
-            d.line([x + 27 + 20 * math.cos(a), y + 23 + 20 * math.sin(a),
-                    x + 27 + 25 * math.cos(a), y + 23 + 25 * math.sin(a)],
+            d.line([x + 27 + ri * math.cos(a), y + scy + ri * math.sin(a),
+                    x + 27 + rr * math.cos(a), y + scy + rr * math.sin(a)],
                    fill=(240, 120, 30), width=3)
         d.rounded_rectangle([x + w - 34, y + 8, x + w - 18, y + h - 10], radius=6,
                             fill=(255, 255, 255), outline=RED, width=2)
